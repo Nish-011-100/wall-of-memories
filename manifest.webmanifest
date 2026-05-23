@@ -1,0 +1,9 @@
+{
+  "name": "Wall of Memories",
+  "short_name": "Memories",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fffaf2",
+  "theme_color": "#d65f45",
+  "icons": []
+}

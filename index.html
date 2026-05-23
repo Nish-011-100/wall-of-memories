@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#c85d82" />
+    <title>Wall of Memories</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="collection-title">
+          <h2>Wall of Memories</h2>
+          <p>your cozy corner</p>
+          <p class="eyebrow">Your Collection</p>
+          <h1>Memory Walls</h1>
+        </div>
+
+        <section id="profileCard" class="profile-card hidden"></section>
+
+        <nav class="side-nav" aria-label="Memory app sections">
+          <p>Navigate</p>
+          <a class="active" href="#wallCanvas">My Wall</a>
+          <a href="#memoryStats">My Memories</a>
+          <a href="#wallForm">Wall Settings</a>
+          <a href="#profilePanel">Account Settings</a>
+        </nav>
+
+        <section id="dashboardPanel" class="collection-panel hidden">
+          <button id="newWallBtn" class="create-wall-btn" title="Create wall">+ Create New Wall</button>
+          <div id="wallList" class="wall-list"></div>
+        </section>
+
+        <section class="ai-card">
+          <div class="ai-icon">AI</div>
+          <h2>AI Backdrops</h2>
+          <p>Describe a mood, golden hour, rainy cafe, or moonlit garden, and let AI paint your wall.</p>
+          <a href="#wallPromptInput">Try the generator &rarr;</a>
+        </section>
+
+        <p class="keepsake">Treasured since 2026</p>
+
+        <details id="profilePanel" class="profile-panel hidden">
+          <summary>Account settings</summary>
+          <div class="section-head">
+            <h2>Profile</h2>
+          </div>
+          <label>
+            Display name
+            <input id="displayNameInput" type="text" placeholder="Your name" />
+          </label>
+          <button id="saveProfileBtn" class="secondary-btn">Save profile</button>
+          <button id="changePasswordBtn" class="ghost-btn">Change password</button>
+          <button id="deleteAccountBtn" class="danger-btn">Delete account</button>
+          <button id="logoutBtn" class="ghost-btn">Log out</button>
+        </details>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand-mark" aria-label="Wall of Memories logo"></div>
+            <div>
+              <h1>Wall of Memories</h1>
+              <nav class="nav-links" aria-label="Primary navigation">
+                <a href="#wallCanvas">My Walls</a>
+                <a href="#wallPromptInput">AI Backdrops</a>
+              </nav>
+            </div>
+          </div>
+          <div class="top-actions" id="signedOutActions">
+            <section id="authPanel" class="auth-inline"></section>
+          </div>
+          <div class="top-actions hidden" id="signedInActions">
+            <span id="welcomeText" class="welcome-pill">Create private memory walls</span>
+            <button id="renameWallBtn" class="secondary-btn hidden">Rename Wall</button>
+            <button id="deleteWallBtn" class="danger-btn hidden">Delete wall</button>
+          </div>
+        </header>
+
+        <section id="emptyState" class="empty-state">
+          <h2>Build a wall, add frames, keep the story.</h2>
+          <p>Create multiple walls for trips, family events, friendships, projects, or anything worth remembering.</p>
+        </section>
+
+        <section id="creatorPanel" class="creator hidden">
+          <div class="wall-heading">
+            <div class="hero-card">
+              <h2 id="currentWallTitle">Sign in to begin</h2>
+              <p>A cozy little corner where every moment finds its frame.</p>
+              <span class="save-pill">Auto-saved to your account</span>
+            </div>
+            <p class="eyebrow">Memory Wall</p>
+            <div class="wall-actions">
+              <button id="focusBackdropBtn" type="button" class="secondary-btn">Edit Backdrop</button>
+              <button id="focusMemoryBtn" type="button" class="primary-btn compact">Add Memory</button>
+            </div>
+            <p class="wall-tip">Tap any frame to revisit the moment. Choose backdrops, frames, captions, dates, and notes below.</p>
+          </div>
+
+          <section class="share-wall-card" aria-label="Share this wall">
+            <div>
+              <p class="eyebrow">Share Wall</p>
+              <h3>Invite someone into this memory wall</h3>
+              <p>Send the wall through WhatsApp, Instagram, or any messaging app. Public cross-device viewing will use the same controls once cloud storage is connected.</p>
+            </div>
+            <div class="share-actions">
+              <button id="copyWallShareBtn" type="button" class="secondary-btn">Copy Link</button>
+              <button id="nativeWallShareBtn" type="button" class="secondary-btn">Share</button>
+              <a id="whatsAppWallShare" class="secondary-btn" target="_blank" rel="noreferrer">WhatsApp</a>
+              <a id="instagramWallShare" class="secondary-btn" target="_blank" rel="noreferrer">Instagram</a>
+            </div>
+          </section>
+
+          <section id="wallCanvas" class="wall-canvas hidden"></section>
+          <section id="memoryStats" class="stats-strip"></section>
+          <section id="memoryLibrary" class="memory-library" aria-label="All memories"></section>
+
+          <div class="creator-grid">
+            <form id="wallForm" class="tool-panel">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Dress Your Wall</p>
+                  <h3>Preset backdrops</h3>
+                </div>
+              </div>
+              <label>
+                Wall name
+                <input id="wallNameInput" type="text" placeholder="Family 2026" required />
+              </label>
+              <div class="name-helper">
+                <label>
+                  Help me name this wall
+                  <input id="wallNamingPrompt" type="text" placeholder="family trip, college friends, wedding week" />
+                </label>
+                <button id="suggestWallNamesBtn" type="button" class="secondary-btn">Suggest Names</button>
+                <div id="wallNameSuggestions" class="suggestion-list" aria-label="Wall name suggestions"></div>
+              </div>
+              <div>
+                <span class="field-label">Backdrops</span>
+                <div id="backdropChoices" class="swatches"></div>
+              </div>
+              <label>
+                Upload backdrop
+                <input id="backdropUpload" type="file" accept="image/*" />
+              </label>
+              <label>
+                AI wall prompt
+                <textarea id="wallPromptInput" rows="3" placeholder="A warm pastel wall with fairy lights and tiny paper stars"></textarea>
+              </label>
+              <button id="generateWallBtn" type="button" class="primary-btn">Generate backdrop idea</button>
+            </form>
+
+            <form id="memoryForm" class="tool-panel">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Frame Studio</p>
+                  <h3>Add memory</h3>
+                </div>
+              </div>
+              <label>
+                Photo or short video
+                <input id="mediaUpload" type="file" accept="image/*,video/*" required />
+              </label>
+              <div>
+                <span class="field-label">Frame style</span>
+                <div id="frameChoices" class="segmented"></div>
+              </div>
+              <div>
+                <span class="field-label">Frame color</span>
+                <div id="colorChoices" class="swatches small"></div>
+              </div>
+              <label>
+                Caption
+                <input id="captionInput" type="text" placeholder="A day I never want to forget" />
+              </label>
+              <label>
+                Date
+                <input id="dateInput" type="datetime-local" />
+              </label>
+              <label>
+                Note
+                <textarea id="noteInput" rows="4" placeholder="Write the story behind this memory"></textarea>
+              </label>
+              <label>
+                Caption assistant
+                <textarea id="captionPromptInput" rows="2" placeholder="Describe the feeling and I will suggest a caption"></textarea>
+              </label>
+              <button id="suggestCaptionBtn" type="button" class="secondary-btn">Suggest caption</button>
+              <button type="submit" class="primary-btn">Paste on wall</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="viewerDialog" class="viewer">
+      <button id="closeViewerBtn" class="icon-btn close" title="Close">x</button>
+      <div id="viewerMedia" class="viewer-media"></div>
+      <article class="viewer-copy">
+        <p id="viewerDate" class="eyebrow"></p>
+        <h2 id="viewerCaption"></h2>
+        <p id="viewerNote"></p>
+        <div class="share-row">
+          <button id="copyShareBtn" class="secondary-btn">Copy link</button>
+          <button id="nativeMemoryShareBtn" class="secondary-btn">Share</button>
+          <a id="whatsAppShare" class="secondary-btn" target="_blank" rel="noreferrer">WhatsApp</a>
+          <a id="instagramMemoryShare" class="secondary-btn" target="_blank" rel="noreferrer">Instagram</a>
+        </div>
+      </article>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
